@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank DApp | Assignment 5</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">฿</span><span>Bank<span class="brand-light">DApp</span></span></div>
+    <button id="connectBtn" class="btn btn-connect">เชื่อมต่อ MetaMask</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">DECENTRALIZED BANKING</div>
+      <h1>ระบบธนาคารบน <span>Blockchain</span></h1>
+      <p>ฝาก ถอน และตรวจสอบยอดเงินผ่าน Smart Contract ได้อย่างโปร่งใส</p>
+    </section>
+
+    <section class="profile-card">
+      <div>
+        <div class="muted">ข้อมูลนักศึกษา</div>
+        <h2>รหัสนักศึกษา: <span class="student-value">66054135</span></h2>
+        <p>ชื่อ-สกุล: <span class="student-value">ธนากร ทาอง</span></p>
+      </div>
+      <div class="wallet-status"><span class="status-dot"></span><span id="walletStatus">ยังไม่ได้เชื่อมต่อกระเป๋า</span></div>
+    </section>
+
+    <section class="setup panel">
+      <div class="section-heading"><div><span class="step">01</span><h2>เชื่อมต่อ Smart Contract</h2></div></div>
+      <label for="contractAddress">Contract Address</label>
+      <div class="address-row">
+        <input id="contractAddress" type="text" placeholder="วาง Address ที่ได้จากการ Deploy ใน Remix">
+        <button id="loadContractBtn" class="btn btn-primary">เชื่อมต่อ Contract</button>
+      </div>
+      <p class="hint">ให้นำ Contract Address หลัง Deploy จาก Remix มาวางในช่องนี้ และเชื่อมต่อ MetaMask กับเครือข่ายเดียวกัน</p>
+      <p id="contractStatus" class="feedback" aria-live="polite">ยังไม่ได้เชื่อมต่อ Contract</p>
+    </section>
+
+    <section class="balance-card">
+      <div>
+        <div class="balance-label">ยอดเงินคงเหลือของฉัน</div>
+        <div class="balance-number"><span id="balance">0.0000</span> <small>ETH</small></div>
+        <div class="balance-caption">อ่านข้อมูลจาก Smart Contract</div>
+      </div>
+      <button id="refreshBtn" class="btn btn-glass">↻ อัปเดตยอดเงิน</button>
+    </section>
+
+    <section class="actions-grid">
+      <article class="panel action-panel">
+        <div class="action-icon deposit-icon">↓</div>
+        <h2>ฝากเงิน (Deposit)</h2>
+        <p>ฝาก ETH เข้าสู่บัญชีของคุณใน Smart Contract</p>
+        <label for="depositAmount">จำนวนเงิน (ETH)</label>
+        <div class="input-unit"><input id="depositAmount" type="number" min="0" step="0.0001" placeholder="เช่น 0.01"><span>ETH</span></div>
+        <button id="depositBtn" class="btn btn-primary btn-wide">ยืนยันการฝากเงิน</button>
+      </article>
+
+      <article class="panel action-panel">
+        <div class="action-icon withdraw-icon">↑</div>
+        <h2>ถอนเงิน (Withdraw)</h2>
+        <p>ถอน ETH จากยอดเงินคงเหลือของคุณ</p>
+        <label for="withdrawAmount">จำนวนเงิน (ETH)</label>
+        <div class="input-unit"><input id="withdrawAmount" type="number" min="0" step="0.0001" placeholder="เช่น 0.005"><span>ETH</span></div>
+        <button id="withdrawBtn" class="btn btn-dark btn-wide">ยืนยันการถอนเงิน</button>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading"><div><span class="step">02</span><h2>สถานะการทำรายการ</h2></div></div>
+      <div id="message" class="message">เชื่อมต่อกระเป๋าและ Smart Contract เพื่อเริ่มต้นใช้งาน</div>
+      <div class="note"><strong>หมายเหตุ:</strong> การทำรายการต้องได้รับการยืนยันจาก MetaMask และอาจมีค่า Gas Fee ตามเครือข่ายที่ใช้งาน</div>
+    </section>
+
+    <footer>Assignment 5 · Decentralized Application · Smart Contract</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
